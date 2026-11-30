@@ -44,7 +44,7 @@ The [verifier](../verification/check_mixed_routing.py) enumerates all $15!/[(3!)
 
 ## Three optimal layouts at full yield
 
-For $0<p\le 1/10$ and $0\le q<1/2$, put
+For $0\lt p\le 1/10$ and $0\le q\lt 1/2$, put
 
 ```math
 w=p^2(1-p)^2(1-2p),\qquad
@@ -53,8 +53,8 @@ c=\frac{(1-x^8)y^5}{16},\qquad t=c/w.
 
 | Ratio $t$ | Optimal full-yield profile |
 |---|---|
-| $0\le t<3/7$ | Five distinct nonzero columns, rank four |
-| $3/7<t<4/3$ | Four distinct nonzero columns with one repeated, rank three |
+| $0\le t\lt 3/7$ | Five distinct nonzero columns, rank four |
+| $3/7\lt t\lt 4/3$ | Four distinct nonzero columns with one repeated, rank three |
 | $t>4/3$ | Three distinct nonzero columns with one appearing three times, rank two |
 
 At a boundary both adjacent profiles attain the optimum. For small $p$ and $q=\kappa p^2$ with fixed $\kappa$, the ratio $t$ tends to $\kappa$. A rank-two assignment uses triples $(1,2,4)$, $(3,5,8)$, $(6,7,15)$, $(9,10,13)$, and $(11,12,14)$, with source columns $(7,14,14,14,9)$.

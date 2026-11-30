@@ -13,7 +13,9 @@ A=(1-p)^5+p^5,\qquad \epsilon=\frac{p^5}{A}.
 | Whole-bundle faults | Fifth-order suppression at zero syndrome. A bundle placed on a zero-syndrome triple can give a first-order error. |
 | Syndrome-dependent acceptance | The four checks retain the maximum information attainable by any placement of the five bundles. Each syndrome determines a pair of complementary source histories. |
 | Partial bundles | Every fault confined to one source is detected. Among fifth-order placements, the assignment minimizes the number of undetected events consisting of one whole bundle and two states from another source. |
-| Independent per-input faults | A closed form gives the acceptance and output error when independent local flips are added. Mixed terms can dominate the fifth-order term. |
+| Independent per-input faults | A closed form gives the zero-syndrome yield and error. With full yield, the best assignment switches from syndrome rank four to three to two as the local fault rate increases within the stated model. |
+
+The [mixed-noise result](science/mixed-routing.md) compares all 1,401,400 unordered assignments through nine syndrome profiles. The layout that gives the lowest error at full yield can differ from the one at a stricter acceptance target.
 
 The result uses 15 raw states and the usual checks per attempted output. Rejected attempts count toward cost. Slot assignment can leave the logical check circuit fixed, but physical delivery, waiting and faulty checks require their own accounting. The [schedule analysis](science/scheduling.md) makes that accounting explicit for a serial injection port.
 
@@ -23,7 +25,7 @@ The result uses 15 raw states and the usual checks per attempted output. Rejecte
 
 ## Read the science
 
-Start with the [circuit, fault model and claims](science/model.md). The [routing theorem](science/routing.md) gives the five bundles and derives the reliability–yield tradeoff. The [noise analysis](science/noise.md) proves the partial-burst optimum and evaluates independent local errors. The [larger Reed–Muller construction](science/scaling.md) extends the mechanism to more sources with an explicit raw-state budget. The [science index](science/README.md) connects these results to the [prior work](references/RELATED_WORK.md).
+Start with the [circuit, fault model and claims](science/model.md). The [routing theorem](science/routing.md) gives the five bundles and derives the reliability–yield tradeoff. The [noise analysis](science/noise.md) proves the partial-burst optimum and evaluates independent local errors. The [mixed routing proof](science/mixed-routing.md) covers all layouts and acceptance targets. The [larger Reed–Muller construction](science/scaling.md) extends the mechanism to more sources with an explicit raw-state budget. The [science index](science/README.md) connects these results to the [prior work](references/RELATED_WORK.md).
 
 ## Learn the project
 
@@ -36,6 +38,7 @@ Use the [learning entry point](learning/README.md) for a self-directed route or 
 ```bash
 python3 verification/run_all.py
 python3 verification/check_phase_ties.py
+python3 verification/check_mixed_routing.py
 ```
 
 The [verification guide](verification/README.md) identifies the enumerated fault histories, exact probability comparisons, phase-tied receivers and larger constructions. The written proofs supply the general statements.

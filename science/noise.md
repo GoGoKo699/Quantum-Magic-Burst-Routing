@@ -62,6 +62,6 @@ x^7\big[t^2(1-t)^3-t^3(1-t)^2\big]>0 .
 
 At $`p=q=1/1000`$, the full-yield errors are approximately $`0.000181781255`$ for the rank-four layout and $`0.000180799110`$ for the rank-three layout. [Verification](../verification/README.md)
 
-The fifth-order comparison holds for zero-syndrome postselection and whole-source noise. The all-syndrome example shows why the optimal layout under mixed noise can depend on the accepted yield.
+The fifth-order comparison holds for zero-syndrome postselection and whole-source noise. The rank-three example above compares it only with rank four. The [global mixed-noise result](mixed-routing.md) finds the optimum over all layouts and shows when rank two improves further.
 
 [Routing and decisions](routing.md) · [Verification](../verification/README.md) · [Related work](../references/RELATED_WORK.md)

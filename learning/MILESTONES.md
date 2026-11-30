@@ -8,7 +8,7 @@ The first twelve milestones build the shared vocabulary from an injected phase r
 | Background and preliminaries | [M09](#m09-the-first-undetected-slot-faults)–[M12](#m12-the-single-block-design-question) | Physical faults versus source events and the cost of rejection |
 | Narrative and innovation | [M13](#m13-a-bundle-induces-one-check-column)–[M17](#m17-maximum-syndrome-information) | Constructive input assignment, fifth-order suppression, and maximal information |
 | Narrative and innovation | [M18](#m18-correction-from-nonzero-records)–[M22](#m22-a-whole-burst-and-a-partial-pair) | Syndrome decisions and partial-burst limits |
-| Narrative and innovation | [M23](#m23-independent-errors-on-top-of-bursts)–[M26](#m26-scheduling-the-same-circuit) | Exact residual-noise law and schedule comparisons |
+| Narrative and innovation | [M23](#m23-independent-errors-on-top-of-bursts)–[M26](#m26-scheduling-the-same-circuit) | Mixed-noise probabilities, optimal layouts, and schedule comparisons |
 | Narrative and innovation | [M27](#m27-more-check-wires)–[M30](#m30-the-complete-routing-argument) | Larger gadgets and synthesis |
 
 ## Phase I. Background and preliminaries
@@ -295,25 +295,25 @@ The first twelve milestones build the shared vocabulary from an injected phase r
 
 **Central question.** How can the acceptance and the accepted parity bias be computed without enumerating all masks?
 
-**Understanding target.** Use binary character orthogonality for the zero-syndrome filter. Explain the eight-slot support of nonzero check characters, the counts of even five-bit characters, and the role of the signed acceptance term.
+**Understanding target.** Use character orthogonality to compute the probability and signed parity mass of each syndrome. Explain the eight-slot support of nonzero check characters and how multiplying by logical parity selects the complementary seven slots.
 
 **Prerequisites.** [M13](#m13-a-bundle-induces-one-check-column), [M15](#m15-complementary-burst-histories), [M23](#m23-independent-errors-on-top-of-bursts).
 
-**Conceptual connection.** Recover conditional infidelity from acceptance and signed mass. Check the pure-burst and pure-local limits against their direct counts.
+**Conceptual connection.** Recover conditional infidelity and the posterior correction from the two masses. Check the pure-burst and pure-local limits against the direct counts.
 
-**Sources.** [Noise analysis](../science/noise.md) · [Verification](../verification/README.md)
+**Sources.** [Two syndrome distributions](../science/mixed-routing.md#two-syndrome-distributions-determine-the-decision) · [Noise analysis](../science/noise.md) · [Verification](../verification/README.md)
 
 ### M25 The crossover in suppression order
 
 **Central question.** When do independent slot errors erase the fifth-order behavior in the burst rate?
 
-**Understanding target.** Identify the accepted paths contributing pure cubic local error and mixed terms with one or two source faults. Explain why q must scale at most as p cubed to preserve fifth-order suppression when both rates tend to zero.
+**Understanding target.** Derive why preserving fifth-order zero-record suppression requires the per-slot rate to scale at most as the cube of the burst rate. For full yield, compare the three nonzero-column profiles and recover the two thresholds on the scale where the per-slot rate is proportional to the square of the burst rate.
 
 **Prerequisites.** [M16](#m16-fifth-order-conditional-error), [M23](#m23-independent-errors-on-top-of-bursts), [M24](#m24-exact-noise-polynomials).
 
-**Conceptual connection.** Connect the leading powers to a quantitative constraint on a routing or storage implementation. In the phase-tied receiver, explain separately why a fixed extraction phase gives an infidelity floor and how an erroneous comparison can accept a rejected burst history.
+**Conceptual connection.** Compare full yield with the rank-four zero-record yield at the same noise rates. In the phase-tied receiver, explain separately why a fixed extraction phase gives an infidelity floor and how an erroneous comparison can accept a rejected burst history.
 
-**Sources.** [Noise analysis](../science/noise.md) · [Scheduling and costs](../science/scheduling.md) · [Deterministic phase mismatch](../science/phase-tied-receivers.md#finite-deterministic-mismatch)
+**Sources.** [Optimal layouts](../science/mixed-routing.md#three-optimal-layouts-at-full-yield) · [Noise analysis](../science/noise.md) · [Deterministic phase mismatch](../science/phase-tied-receivers.md#finite-deterministic-mismatch)
 
 ### M26 Scheduling the same circuit
 

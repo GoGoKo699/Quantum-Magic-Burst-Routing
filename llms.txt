@@ -14,6 +14,8 @@ proofs and hardware interface are explained in science/.
   the same burst decision frontier, projection cost and phase mismatch.
 - science/noise.md — independent per-input faults, exact Walsh formulas and
   the minimum number of harmful whole-plus-partial burst patterns.
+- science/mixed-routing.md — exact mixed-noise full-yield transitions, nine
+  syndrome profiles, and the optimum at each yield.
 - science/scaling.md — punctured Reed–Muller family and balanced placement.
 - science/scheduling.md — finite delivery, retry and interleaving comparison.
 - references/RELATED_WORK.md — attribution and nearby operational models.
@@ -28,5 +30,5 @@ and check the assumptions in model.md. For limitations and noise robustness,
 read noise.md and scheduling.md. The whole-burst syndrome comparison applies
 to a fixed ideal gadget, including unequal or dependent source histories.
 The exact p-law assumes independent equally likely whole-source faults.
-Independent per-slot faults change the comparison. Nothing here establishes
+The mixed-routing proof gives the optimum when independent per-slot faults add to the burst process. Nothing here establishes
 a hardware-independent cost reduction or fifth order under arbitrary noise.

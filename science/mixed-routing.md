@@ -61,7 +61,7 @@ At a boundary both adjacent profiles attain the optimum. For small $p$ and $q=\k
 
 **Proof.** The whole-source histories fall into complementary pairs, one empty pair class, five singleton classes and ten two-source classes, indexed by the smaller history. Their contributions to $W_M$ are respectively $u=(1-p)^5-p^5$, $-v=-[p(1-p)^4-p^4(1-p)]$, and $w$. All classes contribute to their syndrome whether or not other classes have the same syndrome. In the stated range $v/w=1/[p(1-p)]-1>7$ and $u-5v-c>0$. For the latter, use $u\ge(9/10)^5-(1/10)^5$, $v\le1/10$ and $c\le1/16$.
 
-Since $x>0$ and the total signed mass is layout independent, minimizing full-yield infidelity is equivalent to maximizing $\sum_s (W_M(s)-c)_+$, with $h_+=\max(h,0)$. The zero cell is positive in every layout by $u-5v-c>0$. Any layout with a zero column puts at least one singleton class of weight $-v$ there. Its positive sum is at most $u-c-v+10w$, strictly below $u-c+3w$.
+Since $x>0$ and the total signed mass is layout independent, minimizing full-yield infidelity is equivalent to maximizing $`\sum_s (W_M(s)-c)_{+}`$, with $`h_{+}=\max(h,0)`$. The zero cell is positive in every layout by $u-5v-c>0$. Any layout with a zero column puts at least one singleton class of weight $-v$ there. Its positive sum is at most $u-c-v+10w$, strictly below $u-c+3w$.
 
 The three remaining positive sums have the following increments over $u-c$:
 

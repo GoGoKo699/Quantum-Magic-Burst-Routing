@@ -19,6 +19,8 @@ A layout partitions the 15 slot labels into five disjoint sets $`B_1,\ldots,B_5`
 
 In the whole-burst model, source $j$ contributes $`B_j`$ to $F$ when its fault bit $`b_j`$ is 1. The five-bit history may follow any joint law. The exact expressions in terms of a single rate $p$ assume that the five bits are independent Bernoulli variables with that common rate. Simultaneous whole bursts multiply their Pauli Z faults. Partial source bursts and independent extra per-slot faults are introduced separately in [Partial bursts and local faults](noise.md).
 
+In the [noisy-report extension](noisy-report-routing.md), each ideal measured bit is independently flipped after measurement with probability $r$. The physical check basis is fixed. This differs from local slot phase faults and does not introduce a quantum error on the output. The controller accesses only the reported syndrome; other circuit operations remain ideal.
+
 ## Outputs and cost
 
 After measuring a syndrome the receiver may reject the attempt or keep the state with a logical Z correction of its choice. Yield $A$ is the probability of keeping the output. Output infidelity is the probability of a residual logical Z conditional on keeping the output. The model makes the output a mixture of the intended pure state and its orthogonal Z partner, so these definitions agree with the usual pure-target state fidelity.

@@ -1,6 +1,6 @@
 # Project understanding map
 
-The first twelve milestones build the shared vocabulary from an injected phase rotation to the fixed factory and its source-noise model. The remaining eighteen develop the source assignment, posterior decisions, phase-tied receivers, residual faults, and delivery costs. [Gottesman’s tutorial](GOTTESMAN_BRIDGE.md) supplies the educational background, and the [scientific account](../science/README.md) gives the exact statements and proofs.
+The first twelve milestones build the shared vocabulary from an injected phase rotation to the fixed factory and its source-noise model. The remaining eighteen develop the source assignment, posterior decisions, phase-tied receivers, residual faults and noisy report tolerance, and delivery costs. [Gottesman’s tutorial](GOTTESMAN_BRIDGE.md) supplies the educational background, and the [scientific account](../science/README.md) gives the exact statements and proofs.
 
 | Phase | Milestones | Understanding gained |
 |---|---|---|
@@ -8,7 +8,7 @@ The first twelve milestones build the shared vocabulary from an injected phase r
 | Background and preliminaries | [M09](#m09-the-first-undetected-slot-faults)–[M12](#m12-the-single-block-design-question) | Physical faults versus source events and the cost of rejection |
 | Narrative and innovation | [M13](#m13-a-bundle-induces-one-check-column)–[M17](#m17-maximum-syndrome-information) | Constructive input assignment, fifth-order suppression, and maximal information |
 | Narrative and innovation | [M18](#m18-correction-from-nonzero-records)–[M22](#m22-a-whole-burst-and-a-partial-pair) | Syndrome decisions and partial-burst limits |
-| Narrative and innovation | [M23](#m23-independent-errors-on-top-of-bursts)–[M26](#m26-scheduling-the-same-circuit) | Mixed-noise probabilities, optimal layouts, and schedule comparisons |
+| Narrative and innovation | [M23](#m23-independent-errors-on-top-of-bursts)–[M26](#m26-scheduling-the-same-circuit) | Mixed-noise probabilities, optimal layouts, noisy report tolerance, and schedule comparisons |
 | Narrative and innovation | [M27](#m27-more-check-wires)–[M30](#m30-the-complete-routing-argument) | Larger gadgets and synthesis |
 
 ## Phase I. Background and preliminaries
@@ -305,15 +305,15 @@ The first twelve milestones build the shared vocabulary from an injected phase r
 
 ### M25 The crossover in suppression order
 
-**Central question.** When do independent slot errors erase the fifth-order behavior in the burst rate?
+**Central question.** When do slot and report errors erase the fifth-order behavior in the burst rate?
 
-**Understanding target.** Derive why preserving fifth-order zero-record suppression requires the per-slot rate to scale at most as the cube of the burst rate. For full yield, compare the three nonzero-column profiles and recover the two thresholds on the scale where the per-slot rate is proportional to the square of the burst rate.
+**Understanding target.** Derive why preserving fifth-order zero-record suppression requires the per-slot rate to scale at most as the cube of the burst rate. In the fixed native check basis compare a weight-one source column with a weight-three column. Derive the seven possible dominant source/slot/report fault costs and explain why retaining fifth order needs report error at most quadratic in the burst rate and slot error at most cubic. For full yield under ideal reports, compare the three nonzero-column profiles and recover the two thresholds on the scale where the per-slot rate is proportional to the square of the burst rate.
 
 **Prerequisites.** [M16](#m16-fifth-order-conditional-error), [M23](#m23-independent-errors-on-top-of-bursts), [M24](#m24-exact-noise-polynomials).
 
-**Conceptual connection.** Compare full yield with the rank-four zero-record yield at the same noise rates. In the phase-tied receiver, explain separately why a fixed extraction phase gives an infidelity floor and how an erroneous comparison can accept a rejected burst history.
+**Conceptual connection.** Compare full yield with the rank-four zero-record yield at the same noise rates. Explain why a fixed positive yield forces acceptance of some zero reports and how a lower-rank odd kernel history limits the achievable order. In the phase-tied receiver, explain separately why a fixed extraction phase gives an infidelity floor and how an erroneous comparison can accept a rejected burst history.
 
-**Sources.** [Optimal layouts](../science/mixed-routing.md#three-optimal-layouts-at-full-yield) · [Noise analysis](../science/noise.md) · [Deterministic phase mismatch](../science/phase-tied-receivers.md#finite-deterministic-mismatch)
+**Sources.** [Optimal layouts](../science/mixed-routing.md#three-optimal-layouts-at-full-yield) · [Noisy reports](../science/noisy-report-routing.md) · [Noise analysis](../science/noise.md) · [Deterministic phase mismatch](../science/phase-tied-receivers.md#finite-deterministic-mismatch)
 
 ### M26 Scheduling the same circuit
 
@@ -343,19 +343,19 @@ The first twelve milestones build the shared vocabulary from an injected phase r
 
 **Central question.** How do odd bundles with a prescribed source syndrome support higher burst order?
 
-**Understanding target.** Reserve independent seed labels and their sum, distribute zero-XOR sets while keeping each bundle odd, and track the all-bundle complement ambiguity. Read the rate and raw-state count together.
+**Understanding target.** Reserve independent seed labels and their sum, distribute zero-XOR sets while keeping each bundle odd, and track the all-bundle complement ambiguity. Read the rate and raw-state count together. For the equal-size odd-prime-source family explain how deleting the last even-parity coordinate produces high-weight native source columns and preserves the ideal source order at report error quadratic in the burst rate.
 
 **Prerequisites.** [M15](#m15-complementary-burst-histories), [M16](#m16-fifth-order-conditional-error), [M27](#m27-more-check-wires).
 
 **Conceptual connection.** Explain how the source-order law extends without asserting a favorable physical overhead scaling.
 
-**Sources.** [Larger gadgets](../science/scaling.md)
+**Sources.** [Larger gadgets](../science/scaling.md) · [Scalable noisy-report law](../science/noisy-report-routing.md#larger-equal-size-source-groups)
 
 ### M29 Evidence and attribution
 
 **Central question.** Which checks support the claims and where do their guarantees end?
 
-**Understanding target.** Distinguish the inherited factory, exact routing proofs, finite enumerations, and scheduling model. In the phase-tied receiver, distinguish the mixed-parity extraction, the measured burst syndrome, and the four-tie lower bound for disjoint supports.
+**Understanding target.** Distinguish the inherited factory, exact routing proofs, finite enumerations, and scheduling model. Explain why the marginal independent assignment channel on native report bits is not arbitrary noisy stabilizer circuitry. In the phase-tied receiver, distinguish the mixed-parity extraction, the measured burst syndrome, and the four-tie lower bound for disjoint supports.
 
 **Prerequisites.** [M20](#m20-proving-what-the-checks-can-see), [M22](#m22-a-whole-burst-and-a-partial-pair), [M24](#m24-exact-noise-polynomials), [M26](#m26-scheduling-the-same-circuit), [M28](#m28-constructing-larger-source-groups).
 
@@ -367,10 +367,10 @@ The first twelve milestones build the shared vocabulary from an injected phase r
 
 **Central question.** When should a designer expect a better input assignment to help?
 
-**Understanding target.** Tell the story from correlated source outputs and existing checks through the explicit rank-four assignment, its reliability choices, the optimal mixed-event count, the crossover, and the cost of delivery.
+**Understanding target.** Tell the story from correlated source outputs and existing checks through the explicit rank-four assignment, its reliability choices, the optimal mixed-event count, the crossover, the sharp robustness to independent noisy reports, and the cost of delivery.
 
 **Prerequisites.** [M16](#m16-fifth-order-conditional-error), [M17](#m17-maximum-syndrome-information), [M19](#m19-the-yield-and-fidelity-trade-off), [M22](#m22-a-whole-burst-and-a-partial-pair), [M25](#m25-the-crossover-in-suppression-order), [M26](#m26-scheduling-the-same-circuit), [M28](#m28-constructing-larger-source-groups), [M29](#m29-evidence-and-attribution).
 
 **Conceptual connection.** Tie the source model to the check record and the costs that determine whether improved ideal fidelity produces a useful factory. Explain why a phase-tied parity receiver can have the same syndrome and conditional infidelity while paying a different acceptance cost.
 
-**Sources.** [Scientific account](../science/README.md) · [Routing and decision rules](../science/routing.md) · [Phase-tied receiver](../science/phase-tied-receivers.md) · [Noise analysis](../science/noise.md) · [Scheduling and costs](../science/scheduling.md) · [Larger gadgets](../science/scaling.md)
+**Sources.** [Scientific account](../science/README.md) · [Routing and decision rules](../science/routing.md) · [Phase-tied receiver](../science/phase-tied-receivers.md) · [Noise analysis](../science/noise.md) · [Noisy-report law](../science/noisy-report-routing.md) · [Scheduling and costs](../science/scheduling.md) · [Larger gadgets](../science/scaling.md)

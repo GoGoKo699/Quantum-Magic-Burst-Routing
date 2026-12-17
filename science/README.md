@@ -11,7 +11,8 @@ For independent whole-source bursts of equal probability $p$, zero-syndrome post
 | [Phase-tied receivers](phase-tied-receivers.md) | Parity projections that recover the same burst syndrome under coherent phase drift, the four-tie yield tradeoff, and the deterministic mismatch law. |
 | [Partial bursts and local faults](noise.md) | Sharp limits on partial bursts and exact performance when every slot independently adds a local fault. |
 | [Optimal mixed-noise routing](mixed-routing.md) | Nine layout profiles, two full-yield transitions, and the exact error frontier under source and slot faults. |
-| [Noisy native reports](noisy-report-routing.md) | Sharp nonvanishing-yield fidelity exponent under source, slot and independent report faults; a high-weight source map and equal-size scalable construction. |
+| [Noisy native reports](noisy-report-routing.md) | Sharp nonvanishing-yield fidelity exponent under source, slot and independent report faults; a high-weight source map. |
+| [Noisy-report scaling](noisy-report-scaling.md) | The fixed-prime equal-size construction and sharp higher-order report tolerance, with raw counts. |
 | [Larger Reed–Muller gadgets](scaling.md) | A general construction and an equally sized source assignment for an infinite family. |
 | [Supply scheduling](scheduling.md) | A serialized feeder comparison that counts storage, waiting and rejected attempts. |
 

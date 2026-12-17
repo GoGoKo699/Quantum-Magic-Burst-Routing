@@ -349,7 +349,7 @@ The first twelve milestones build the shared vocabulary from an injected phase r
 
 **Conceptual connection.** Explain how the source-order law extends without asserting a favorable physical overhead scaling.
 
-**Sources.** [Larger gadgets](../science/scaling.md) · [Scalable noisy-report law](../science/noisy-report-routing.md#larger-equal-size-source-groups)
+**Sources.** [Larger gadgets](../science/scaling.md) · [Scalable noisy-report law](../science/noisy-report-scaling.md)
 
 ### M29 Evidence and attribution
 
